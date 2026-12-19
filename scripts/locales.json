@@ -51,7 +51,8 @@
     "discovery": "Free online Discovery",
     "footer": "Part of the Zion App Network",
     "decimal": ".",
-    "untranslated": ""
+    "untranslated": "",
+    "portugueseFallback": " (in Brazilian Portuguese)"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -105,7 +106,8 @@
     "discovery": "Discovery online gratuito",
     "footer": "Parte da Rede de Apps Zion",
     "decimal": ",",
-    "untranslated": " (em inglês)"
+    "untranslated": " (em inglês)",
+    "portugueseFallback": ""
   },
   "es": {
     "name": "Español",
@@ -159,7 +161,8 @@
     "discovery": "Discovery gratuito en línea",
     "footer": "Parte de la red de aplicaciones de Zion",
     "decimal": ",",
-    "untranslated": " (en inglés)"
+    "untranslated": " (en inglés)",
+    "portugueseFallback": " (en portugués de Brasil)"
   },
   "fr": {
     "name": "Français",
@@ -213,7 +216,8 @@
     "discovery": "Discovery gratuit en ligne",
     "footer": "Fait partie du réseau d’applications Zion",
     "decimal": ",",
-    "untranslated": " (en anglais)"
+    "untranslated": " (en anglais)",
+    "portugueseFallback": " (en portugais du Brésil)"
   },
   "de": {
     "name": "Deutsch",
@@ -267,6 +271,7 @@
     "discovery": "Kostenloses Online-Discovery",
     "footer": "Teil des Zion-App-Netzwerks",
     "decimal": ",",
-    "untranslated": " (auf Englisch)"
+    "untranslated": " (auf Englisch)",
+    "portugueseFallback": " (auf brasilianischem Portugiesisch)"
   }
 }

@@ -2,7 +2,8 @@ import {readFileSync, writeFileSync} from 'node:fs';
 
 const locales=JSON.parse(readFileSync(new URL('./locales.json', import.meta.url),'utf8'));
 const site='https://ziontechgroup.com';
-const oldHub='https://zion-support.github.io/apps/';
+const showcase=site+'/apps/';
+const roiTool=site+'/ai-roi-calculator/';
 const root=site+'/it-staffing-calculator/';
 const network='https://github.com/Zion-support/zion-app-network';
 const repo='https://github.com/Zion-support/it-staffing-calculator';
@@ -38,8 +39,8 @@ for(const [lang,l] of Object.entries(locales)){
    '<header><div class="frame"><h1>'+e(l.title)+'</h1><p>'+e(l.lead)+'</p><nav aria-label="'+e(l.nav)+'">'+languages.join('')+'</nav><p>'+href(home,l.site)+' · '+href(directory,l.directory,' id="directory-return" hreflang="'+lang+'"')+' · '+href(network,l.hub)+' · '+href(repo,l.source)+'</p></div></header>',
    '<main><section class="card" aria-labelledby="staffing-example"><h2 id="staffing-example" tabindex="-1">'+e(l.heading)+'</h2><p>'+e(l.sample)+'</p><p>'+e(l.limits)+'</p>',
    '<button type="button" id="refresh-example" onclick="run()">'+e(l.action)+'</button><div id="out"></div><p id="sample-status" role="status" aria-live="polite"></p></section>',
-   '<section class="card" aria-labelledby="related"><h2 id="related">'+e(l.related)+'</h2><ul><li>'+href(health,l.health,' hreflang="'+lang+'"')+'</li><li>'+href(asset,l.asset,' hreflang="'+lang+'"')+'</li><li>'+href('https://zion-support.github.io/ai-roi-calculator/',l.roi+englishSuffix,legacyAttrs)+'</li><li>'+href(oldHub,l.showcase+englishSuffix,legacyAttrs)+'</li></ul></section>',
-   '</main><footer><p>'+e(l.footer)+' · '+href(oldHub,l.showcase+englishSuffix,legacyAttrs)+' · '+href(home,l.site)+' · '+href(network,l.hub)+'</p><p>'+href(site+'/discovery/',l.discovery,' id="discovery-link"')+'</p></footer>',
+   '<section class="card" aria-labelledby="related"><h2 id="related">'+e(l.related)+'</h2><ul><li>'+href(health,l.health,' hreflang="'+lang+'"')+'</li><li>'+href(asset,l.asset,' hreflang="'+lang+'"')+'</li><li>'+href(roiTool,l.roi+l.portugueseFallback,' id="roi-review" hreflang="pt-BR"')+'</li><li>'+href(showcase,l.showcase+englishSuffix,legacyAttrs)+'</li></ul></section>',
+   '</main><footer><p>'+e(l.footer)+' · '+href(showcase,l.showcase+englishSuffix,legacyAttrs)+' · '+href(home,l.site)+' · '+href(network,l.hub)+'</p><p>'+href(site+'/discovery/',l.discovery+l.portugueseFallback,' id="discovery-link" hreflang="pt-BR"')+'</p></footer>',
    '<script>'+runtime+'</script>','</body>','</html>',''
  ].join('\n');
  const output=new URL('../'+(l.file||'index.html'),import.meta.url);

@@ -42,6 +42,12 @@ async function main(){
    assert.equal(await page.locator('#out').innerHTML(),before);
    assert.equal(seen.length,requests);
    assert.equal(await page.locator('#discovery-link').getAttribute('href'),origin+'/discovery/');
+   assert.equal(await page.locator('#discovery-link').getAttribute('hreflang'),'pt-BR');
+   assert.equal(await page.locator('#discovery-link').innerText(),l.discovery+l.portugueseFallback);
+   assert.equal(await page.locator('#roi-review').getAttribute('href'),origin+'/ai-roi-calculator/');
+   assert.equal(await page.locator('#roi-review').getAttribute('hreflang'),'pt-BR');
+   assert.equal(await page.locator('#roi-review').innerText(),l.roi+l.portugueseFallback);
+   assert.equal(await page.locator('section[aria-labelledby="related"] a[href="'+origin+'/apps/"]').innerText(),l.showcase+l.untranslated);
    await Promise.all([page.waitForURL(directory),page.locator('#directory-return').press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.goBack();await page.waitForURL(url+'#staffing-example');
