@@ -1,0 +1,61 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const locales=require('../scripts/locales.json');
+const origin='https://ziontechgroup.com';
+const root=origin+'/it-staffing-calculator/';
+const files=Object.fromEntries(Object.values(locales).map(x=>[root+x.file,fs.readFileSync(path.join(__dirname,'..',x.file||'index.html'),'utf8')]));
+async function main(){
+ const browser=await chromium.launch();
+ try{
+  for(const width of [390,1366])for(const [lang,l] of Object.entries(locales)){
+   const page=await browser.newPage({viewport:{width,height:768}});
+   const directory=origin+'/zion-app-network/directory-'+l.catalog+'.html';
+   const url=root+l.file;
+   const seen=[];
+   await page.route('**/*',route=>{
+    const r=route.request(),u=r.url();seen.push([r.method(),u]);
+    if(r.method()!=='GET')return route.abort();
+    if(files[u])return route.fulfill({contentType:'text/html; charset=utf-8',body:files[u]});
+    if(u===directory)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
+    return route.abort();
+   });
+   assert.equal((await page.goto(url+'#staffing-example')).status(),200);
+   await page.waitForFunction(()=>document.activeElement?.id==='staffing-example');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
+   assert.equal(await page.locator('input,select,textarea,form,script[src],iframe').count(),0);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
+   assert.deepEqual(await page.locator('#out thead th').allTextContents(),l.heads);
+   assert.equal(await page.locator('#out caption').innerText(),l.caption);
+   assert.deepEqual(await page.locator('#out tbody th[scope=row]').allTextContents(),l.rows.map(x=>x[0]));
+   const numbers=()=>page.locator('#out td[data-fte]').evaluateAll(x=>x.map(v=>v.getAttribute('data-fte')));
+   assert.deepEqual(await numbers(),['3.0','2.0','1.0','0.5','6.5']);
+   assert.equal(await page.locator('#out td[data-fte="6.5"] + td').innerText(),l.rows[4][1]);
+   const before=await page.locator('#out').innerHTML(),requests=seen.length;
+   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('id'),'refresh-example');
+   await page.keyboard.press('Enter');
+   assert.equal(await page.locator('#sample-status').innerText(),l.status);
+   await page.keyboard.press('Space');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'refresh-example');
+   assert.equal(await page.locator('#out').innerHTML(),before);
+   assert.equal(seen.length,requests);
+   assert.equal(await page.locator('#discovery-link').getAttribute('href'),origin+'/discovery/');
+   await Promise.all([page.waitForURL(directory),page.locator('#directory-return').press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();await page.waitForURL(url+'#staffing-example');
+   for(const [k,x] of Object.entries(locales)){
+    assert.equal(await page.locator('nav a[hreflang="'+k+'"]').evaluate(a=>a.href),root+x.file);
+    assert.equal(await page.locator('link[rel=alternate][hreflang="'+k+'"]').getAttribute('href'),root+x.file);
+   }
+   const [next,n]=Object.entries(locales).find(([k])=>k!==lang);
+   await Promise.all([page.waitForURL(root+n.file),page.locator('nav a[hreflang="'+next+'"]').press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),next);
+   assert(seen.every(([m,u])=>m==='GET'&&(files[u]||u===directory)));
+   await page.close();
+   console.log(lang+' '+width+'px: same 5 rows, keyboard refresh, native locale/directory, no outside requests');
+  }
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

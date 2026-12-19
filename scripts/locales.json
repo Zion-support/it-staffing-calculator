@@ -1,0 +1,272 @@
+{
+  "en": {
+    "name": "English",
+    "file": "",
+    "catalog": "en",
+    "nav": "Languages",
+    "title": "IT Staffing Calculator",
+    "lead": "Review a fictional IT staffing estimate, with its roles and assumptions.",
+    "sample": "This fixed example uses 500 users, 180 servers and three sites to illustrate 6.5 full-time equivalents. You cannot enter or calculate your own staffing needs here.",
+    "limits": "The annual figures are fictional USD amounts. They are not current market prices, a staffing recommendation or a quote.",
+    "heading": "Fictional staffing example",
+    "action": "Refresh the example",
+    "caption": "Fixed example: IT team and annual cost assumptions",
+    "heads": [
+      "Role",
+      "FTE",
+      "Assumptions"
+    ],
+    "rows": [
+      [
+        "Help desk, level 1",
+        "500 users, 24 hours a day, 5 days a week"
+      ],
+      [
+        "Systems and infrastructure administrator",
+        "180 servers, high automation"
+      ],
+      [
+        "Network engineer",
+        "3 sites"
+      ],
+      [
+        "IT manager",
+        "Shared with security"
+      ],
+      [
+        "Total",
+        "Approx. USD 585,000/year in-house or USD 420,000/year for managed services"
+      ]
+    ],
+    "status": "Fictional example displayed.",
+    "directory": "App directory",
+    "site": "Zion Tech Group",
+    "showcase": "App showcase",
+    "hub": "App Network source",
+    "source": "Source on GitHub",
+    "related": "Related resources",
+    "health": "Managed IT Health Check",
+    "asset": "IT Asset Lifecycle Tracker",
+    "roi": "AI ROI Calculator",
+    "discovery": "Free online Discovery",
+    "footer": "Part of the Zion App Network",
+    "decimal": ".",
+    "untranslated": ""
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "file": "index-pt-br.html",
+    "catalog": "pt",
+    "nav": "Idiomas",
+    "title": "Exemplo de dimensionamento de equipe de TI",
+    "lead": "Revise uma estimativa fictícia de equipe de TI, com as funções e premissas do cenário.",
+    "sample": "Este exemplo fixo usa 500 usuários, 180 servidores e três locais para ilustrar 6,5 equivalentes em tempo integral. A página não recebe dados nem calcula o tamanho da sua equipe.",
+    "limits": "Os valores anuais em dólares dos EUA são fictícios. Não são preços atuais, recomendação de contratação nem cotação.",
+    "heading": "Exemplo fictício de equipe",
+    "action": "Reexibir o exemplo",
+    "caption": "Exemplo fixo: equipe de TI e premissas de custo anual",
+    "heads": [
+      "Função",
+      "Equivalentes em tempo integral",
+      "Premissas"
+    ],
+    "rows": [
+      [
+        "Suporte de primeiro nível",
+        "500 usuários; atendimento 24 horas por dia, 5 dias por semana"
+      ],
+      [
+        "Administração de sistemas e infraestrutura",
+        "180 servidores; alto nível de automação"
+      ],
+      [
+        "Engenharia de redes",
+        "3 locais"
+      ],
+      [
+        "Gestão de TI",
+        "Compartilhada com a área de segurança"
+      ],
+      [
+        "Total",
+        "Cerca de US$ 585.000/ano com equipe interna ou US$ 420.000/ano com serviço gerenciado"
+      ]
+    ],
+    "status": "Exemplo fictício exibido.",
+    "directory": "Diretório de apps",
+    "site": "Zion Tech Group",
+    "showcase": "Vitrine de apps",
+    "hub": "Código da Rede de Apps",
+    "source": "Código-fonte no GitHub",
+    "related": "Recursos relacionados",
+    "health": "Avaliação do suporte de TI",
+    "asset": "Controle do ciclo de vida de ativos de TI",
+    "roi": "Calculadora de retorno de IA",
+    "discovery": "Discovery online gratuito",
+    "footer": "Parte da Rede de Apps Zion",
+    "decimal": ",",
+    "untranslated": " (em inglês)"
+  },
+  "es": {
+    "name": "Español",
+    "file": "index-es.html",
+    "catalog": "es",
+    "nav": "Idiomas",
+    "title": "Ejemplo de dimensionamiento de un equipo de TI",
+    "lead": "Revise una estimación ficticia de personal de TI con sus funciones y supuestos.",
+    "sample": "Este ejemplo fijo usa 500 usuarios, 180 servidores y tres sedes para ilustrar 6,5 equivalentes a tiempo completo. No admite datos propios ni calcula su dotación de personal.",
+    "limits": "Las cifras anuales en dólares estadounidenses son ficticias. No son precios actuales, una recomendación de personal ni una cotización.",
+    "heading": "Ejemplo ficticio de personal",
+    "action": "Volver a mostrar el ejemplo",
+    "caption": "Ejemplo fijo: equipo de TI y supuestos de coste anual",
+    "heads": [
+      "Función",
+      "Equivalentes a tiempo completo",
+      "Supuestos"
+    ],
+    "rows": [
+      [
+        "Soporte de primer nivel",
+        "500 usuarios; atención 24 horas al día, 5 días a la semana"
+      ],
+      [
+        "Administración de sistemas e infraestructura",
+        "180 servidores; alto grado de automatización"
+      ],
+      [
+        "Ingeniería de redes",
+        "3 sedes"
+      ],
+      [
+        "Gestión de TI",
+        "Compartida con el área de seguridad"
+      ],
+      [
+        "Total",
+        "Aprox. 585.000 USD al año con equipo interno o 420.000 USD al año con servicio gestionado"
+      ]
+    ],
+    "status": "Ejemplo ficticio mostrado.",
+    "directory": "Directorio de aplicaciones",
+    "site": "Zion Tech Group",
+    "showcase": "Vitrina de aplicaciones",
+    "hub": "Código de la red de aplicaciones",
+    "source": "Código fuente en GitHub",
+    "related": "Recursos relacionados",
+    "health": "Evaluación del soporte de TI",
+    "asset": "Seguimiento del ciclo de vida de activos de TI",
+    "roi": "Calculadora de retorno de IA",
+    "discovery": "Discovery gratuito en línea",
+    "footer": "Parte de la red de aplicaciones de Zion",
+    "decimal": ",",
+    "untranslated": " (en inglés)"
+  },
+  "fr": {
+    "name": "Français",
+    "file": "index-fr.html",
+    "catalog": "fr",
+    "nav": "Langues",
+    "title": "Exemple de dimensionnement d’une équipe informatique",
+    "lead": "Examinez une estimation fictive des effectifs informatiques, avec les rôles et les hypothèses.",
+    "sample": "Cet exemple fixe s’appuie sur 500 utilisateurs, 180 serveurs et trois sites pour illustrer 6,5 équivalents temps plein. La page ne permet pas de saisir vos données ni de calculer vos effectifs.",
+    "limits": "Les montants annuels en dollars américains sont fictifs. Ils ne constituent ni des prix actuels, ni une recommandation d’effectifs, ni un devis.",
+    "heading": "Exemple fictif d’effectifs",
+    "action": "Réafficher l’exemple",
+    "caption": "Exemple fixe : équipe informatique et hypothèses de coût annuel",
+    "heads": [
+      "Rôle",
+      "Équivalents temps plein",
+      "Hypothèses"
+    ],
+    "rows": [
+      [
+        "Assistance de premier niveau",
+        "500 utilisateurs ; couverture 24 h sur 24, 5 jours sur 7"
+      ],
+      [
+        "Administration des systèmes et de l’infrastructure",
+        "180 serveurs ; automatisation élevée"
+      ],
+      [
+        "Ingénierie réseau",
+        "3 sites"
+      ],
+      [
+        "Gestion informatique",
+        "Partagée avec l’équipe de sécurité"
+      ],
+      [
+        "Total",
+        "Environ 585 000 USD/an en interne ou 420 000 USD/an en service managé"
+      ]
+    ],
+    "status": "Exemple fictif affiché.",
+    "directory": "Annuaire des applications",
+    "site": "Zion Tech Group",
+    "showcase": "Vitrine des applications",
+    "hub": "Code du réseau d’applications",
+    "source": "Code source sur GitHub",
+    "related": "Ressources associées",
+    "health": "Évaluation du support informatique",
+    "asset": "Suivi du cycle de vie des actifs informatiques",
+    "roi": "Calculateur de retour sur investissement de l’IA",
+    "discovery": "Discovery gratuit en ligne",
+    "footer": "Fait partie du réseau d’applications Zion",
+    "decimal": ",",
+    "untranslated": " (en anglais)"
+  },
+  "de": {
+    "name": "Deutsch",
+    "file": "index-de.html",
+    "catalog": "de",
+    "nav": "Sprachen",
+    "title": "Beispiel zur IT-Personalplanung",
+    "lead": "Prüfen Sie eine fiktive Schätzung für ein IT-Team mit den zugehörigen Aufgaben und Annahmen.",
+    "sample": "Dieses feste Beispiel illustriert 6,5 Vollzeitäquivalente für 500 Nutzer, 180 Server und drei Standorte. Auf dieser Seite können Sie keine eigenen Daten eingeben oder Ihren Personalbedarf berechnen.",
+    "limits": "Die Jahresbeträge in US-Dollar sind fiktiv. Sie sind weder aktuelle Preise noch eine Personalempfehlung oder ein Angebot.",
+    "heading": "Fiktives Personalbeispiel",
+    "action": "Beispiel erneut anzeigen",
+    "caption": "Festes Beispiel: IT-Team und Annahmen zu den Jahreskosten",
+    "heads": [
+      "Aufgabe",
+      "Vollzeitäquivalente",
+      "Annahmen"
+    ],
+    "rows": [
+      [
+        "Erstkontakt im IT-Support",
+        "500 Nutzer; Betreuung rund um die Uhr an 5 Tagen pro Woche"
+      ],
+      [
+        "System- und Infrastrukturadministration",
+        "180 Server; hoher Automatisierungsgrad"
+      ],
+      [
+        "Netzwerktechnik",
+        "3 Standorte"
+      ],
+      [
+        "IT-Leitung",
+        "Gemeinsam mit dem Sicherheitsteam"
+      ],
+      [
+        "Gesamt",
+        "Ca. 585.000 USD/Jahr intern oder 420.000 USD/Jahr für einen Managed Service"
+      ]
+    ],
+    "status": "Fiktives Beispiel angezeigt.",
+    "directory": "App-Verzeichnis",
+    "site": "Zion Tech Group",
+    "showcase": "App-Übersicht",
+    "hub": "Quellcode des App-Netzwerks",
+    "source": "Quellcode auf GitHub",
+    "related": "Passende Ressourcen",
+    "health": "IT-Support prüfen",
+    "asset": "Übersicht zum Lebenszyklus von IT-Assets",
+    "roi": "KI-ROI-Rechner",
+    "discovery": "Kostenloses Online-Discovery",
+    "footer": "Teil des Zion-App-Netzwerks",
+    "decimal": ",",
+    "untranslated": " (auf Englisch)"
+  }
+}
