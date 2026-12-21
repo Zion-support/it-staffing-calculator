@@ -52,7 +52,9 @@
     "footer": "Part of the Zion App Network",
     "decimal": ".",
     "untranslated": "",
-    "portugueseFallback": " (in Brazilian Portuguese)"
+    "portugueseFallback": " (in Brazilian Portuguese)",
+    "coverageNote": "An FTE total does not show whether two sites can be covered at the same time. Check who is qualified, has site access, and is available in each service window.",
+    "coverageCase": "Open the fictional two-site coverage case"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -107,7 +109,9 @@
     "footer": "Parte da Rede de Apps Zion",
     "decimal": ",",
     "untranslated": " (em inglês)",
-    "portugueseFallback": ""
+    "portugueseFallback": "",
+    "coverageNote": "O total de equivalentes em tempo integral não mostra se dois locais podem ser atendidos ao mesmo tempo. Confira quem tem a qualificação, o acesso ao local e a disponibilidade em cada janela de atendimento.",
+    "coverageCase": "Abrir o caso fictício de cobertura em dois locais"
   },
   "es": {
     "name": "Español",
@@ -162,7 +166,9 @@
     "footer": "Parte de la red de aplicaciones de Zion",
     "decimal": ",",
     "untranslated": " (en inglés)",
-    "portugueseFallback": " (en portugués de Brasil)"
+    "portugueseFallback": " (en portugués de Brasil)",
+    "coverageNote": "El total de equivalentes a tiempo completo no indica si dos sedes pueden atenderse al mismo tiempo. Comprueba quién tiene la cualificación, el acceso y la disponibilidad en cada franja de servicio.",
+    "coverageCase": "Abrir el caso ficticio de cobertura en dos sedes"
   },
   "fr": {
     "name": "Français",
@@ -217,7 +223,9 @@
     "footer": "Fait partie du réseau d’applications Zion",
     "decimal": ",",
     "untranslated": " (en anglais)",
-    "portugueseFallback": " (en portugais du Brésil)"
+    "portugueseFallback": " (en portugais du Brésil)",
+    "coverageNote": "Le total en équivalents temps plein n’indique pas si deux sites peuvent être couverts simultanément. Vérifiez les qualifications, l’accès au site et les disponibilités pour chaque créneau d’intervention.",
+    "coverageCase": "Ouvrir le cas fictif de couverture sur deux sites"
   },
   "de": {
     "name": "Deutsch",
@@ -272,6 +280,8 @@
     "footer": "Teil des Zion-App-Netzwerks",
     "decimal": ",",
     "untranslated": " (auf Englisch)",
-    "portugueseFallback": " (auf brasilianischem Portugiesisch)"
+    "portugueseFallback": " (auf brasilianischem Portugiesisch)",
+    "coverageNote": "Die Summe der Vollzeitäquivalente zeigt nicht, ob zwei Standorte gleichzeitig betreut werden können. Prüfen Sie je Einsatzfenster, wer qualifiziert und verfügbar ist und Zugang zum Standort hat.",
+    "coverageCase": "Fiktives Beispiel zur Abdeckung von zwei Standorten öffnen"
   }
 }
