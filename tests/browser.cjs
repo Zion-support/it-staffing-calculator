@@ -11,6 +11,7 @@ async function main(){
   for(const width of [390,1366])for(const [lang,l] of Object.entries(locales)){
    const page=await browser.newPage({viewport:{width,height:768}});
    const directory=origin+'/zion-app-network/directory-'+l.catalog+'.html';
+   const coverage=origin+'/zion-app-network/cases-'+l.catalog+'.html';
    const url=root+l.file;
    const seen=[];
    await page.route('**/*',route=>{
@@ -18,6 +19,7 @@ async function main(){
     if(r.method()!=='GET')return route.abort();
     if(files[u])return route.fulfill({contentType:'text/html; charset=utf-8',body:files[u]});
     if(u===directory)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
+    if(u===coverage)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="crew" tabindex="-1"><h1>Coverage case fixture</h1></section></main></html>'});
     return route.abort();
    });
    assert.equal((await page.goto(url+'#staffing-example')).status(),200);
@@ -48,6 +50,22 @@ async function main(){
    assert.equal(await page.locator('#roi-review').getAttribute('hreflang'),'pt-BR');
    assert.equal(await page.locator('#roi-review').innerText(),l.roi+l.portugueseFallback);
    assert.equal(await page.locator('section[aria-labelledby="related"] a[href="'+origin+'/apps/"]').innerText(),l.showcase+l.untranslated);
+   const coverageLink=page.locator('#coverage-case');
+   assert.equal(await coverageLink.getAttribute('href'),coverage+'#crew');
+   assert.equal(await coverageLink.getAttribute('hreflang'),lang);
+   assert.equal(await coverageLink.innerText(),l.coverageCase);
+   assert.equal(await page.locator('#coverage-note').innerText(),l.coverageNote+' '+l.coverageCase);
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'coverage-case');
+   await page.waitForFunction(()=>{
+    const a=document.querySelector('#coverage-case:focus'), rect=a?.getBoundingClientRect();
+    return rect&&rect.top>=0&&rect.bottom<=window.innerHeight;
+   });
+   await Promise.all([page.waitForURL(coverage+'#crew'),page.keyboard.press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.waitForFunction(()=>document.activeElement?.id==='crew');
+   await page.goBack();await page.waitForURL(url+'#staffing-example');
+   assert.deepEqual(await numbers(),['3.0','2.0','1.0','0.5','6.5']);
    await Promise.all([page.waitForURL(directory),page.locator('#directory-return').press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.goBack();await page.waitForURL(url+'#staffing-example');
@@ -58,9 +76,9 @@ async function main(){
    const [next,n]=Object.entries(locales).find(([k])=>k!==lang);
    await Promise.all([page.waitForURL(root+n.file),page.locator('nav a[hreflang="'+next+'"]').press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),next);
-   assert(seen.every(([m,u])=>m==='GET'&&(files[u]||u===directory)));
+   assert(seen.every(([m,u])=>m==='GET'&&(files[u]||u===directory||u===coverage)));
    await page.close();
-   console.log(lang+' '+width+'px: same 5 rows, keyboard refresh, native locale/directory, no outside requests');
+   console.log(lang+' '+width+'px: same 5 rows, keyboard refresh/coverage, native locale/directory, no outside requests');
   }
  }finally{await browser.close();}
 }
