@@ -14,6 +14,7 @@ const css='body{font-family:system-ui,sans-serif;margin:0;background:#f8fafc;col
 
 for(const [lang,l] of Object.entries(locales)){
  const home=lang==='en'?site:site+'/'+l.catalog+'/';
+ const discovery=site+'/'+l.catalog+'/discovery/#dq';
  const directory=site+'/zion-app-network/directory-'+l.catalog+'.html';
  const coverage=site+'/zion-app-network/cases-'+l.catalog+'.html#crew';
  const languages=Object.entries(locales).map(([code,x])=>
@@ -43,7 +44,7 @@ for(const [lang,l] of Object.entries(locales)){
    '<button type="button" id="refresh-example" onclick="run()">'+e(l.action)+'</button><div id="out"></div><p id="sample-status" role="status" aria-live="polite"></p>',
    '<p id="coverage-note">'+e(l.coverageNote)+' '+href(coverage,l.coverageCase,' id="coverage-case" hreflang="'+lang+'"')+'</p></section>',
    '<section class="card" aria-labelledby="related"><h2 id="related">'+e(l.related)+'</h2><ul><li>'+href(health,l.health,' hreflang="'+lang+'"')+'</li><li>'+href(asset,l.asset,' hreflang="'+lang+'"')+'</li><li>'+href(roiTool,l.roi+l.portugueseFallback,' id="roi-review" hreflang="pt-BR"')+'</li><li>'+href(interactiveRoi,l.interactiveRoi,' id="interactive-roi" aria-describedby="interactive-roi-note" lang="'+lang+'" hreflang="'+lang+'"')+'<p id="interactive-roi-note">'+e(l.interactiveRoiNote)+'</p></li><li>'+href(showcase,l.showcase+englishSuffix,legacyAttrs)+'</li></ul></section>',
-   '</main><footer><p>'+e(l.footer)+' · '+href(showcase,l.showcase+englishSuffix,legacyAttrs)+' · '+href(home,l.site)+' · '+href(network,l.hub)+'</p><p>'+href(site+'/discovery/',l.discovery+l.portugueseFallback,' id="discovery-link" hreflang="pt-BR"')+'</p></footer>',
+   '</main><footer><p>'+e(l.footer)+' · '+href(showcase,l.showcase+englishSuffix,legacyAttrs)+' · '+href(home,l.site)+' · '+href(network,l.hub)+'</p><p>'+href(discovery,l.discovery,' id="discovery-link" lang="'+lang+'" hreflang="'+lang+'"')+'</p></footer>',
    '<script>'+runtime+'</script>','</body>','</html>',''
  ].join('\n');
  const output=new URL('../'+(l.file||'index.html'),import.meta.url);
