@@ -54,7 +54,9 @@
     "untranslated": "",
     "portugueseFallback": " (in Brazilian Portuguese)",
     "coverageNote": "An FTE total does not show whether two sites can be covered at the same time. Check who is qualified, has site access, and is available in each service window.",
-    "coverageCase": "Open the fictional two-site coverage case"
+    "coverageCase": "Open the fictional two-site coverage case",
+    "interactiveRoi": "Open the interactive AI ROI scenario",
+    "interactiveRoiNote": "Enter your own assumptions manually. No values from this fixed staffing example are transferred. The result illustrates a scenario, not measured or guaranteed savings. Enter monetary amounts in U.S. dollars (USD); the simulator does not convert currencies."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -111,7 +113,9 @@
     "untranslated": " (em inglês)",
     "portugueseFallback": "",
     "coverageNote": "O total de equivalentes em tempo integral não mostra se dois locais podem ser atendidos ao mesmo tempo. Confira quem tem a qualificação, o acesso ao local e a disponibilidade em cada janela de atendimento.",
-    "coverageCase": "Abrir o caso fictício de cobertura em dois locais"
+    "coverageCase": "Abrir o caso fictício de cobertura em dois locais",
+    "interactiveRoi": "Abrir o cenário interativo de ROI de IA",
+    "interactiveRoiNote": "Insira suas próprias premissas manualmente. Nenhum valor deste exemplo fixo de equipe é transferido. O resultado ilustra um cenário, não economias medidas ou garantidas. Informe valores monetários em dólares dos EUA (USD), não em reais (BRL); o simulador não converte moedas."
   },
   "es": {
     "name": "Español",
@@ -168,7 +172,9 @@
     "untranslated": " (en inglés)",
     "portugueseFallback": " (en portugués de Brasil)",
     "coverageNote": "El total de equivalentes a tiempo completo no indica si dos sedes pueden atenderse al mismo tiempo. Comprueba quién tiene la cualificación, el acceso y la disponibilidad en cada franja de servicio.",
-    "coverageCase": "Abrir el caso ficticio de cobertura en dos sedes"
+    "coverageCase": "Abrir el caso ficticio de cobertura en dos sedes",
+    "interactiveRoi": "Abrir el escenario interactivo de ROI de IA",
+    "interactiveRoiNote": "Introduce tus propios supuestos manualmente. No se transfieren valores de este ejemplo fijo de personal. El resultado ilustra un escenario, no ahorros medidos ni garantizados. Introduce los importes monetarios en dólares estadounidenses (USD); el simulador no convierte divisas."
   },
   "fr": {
     "name": "Français",
@@ -225,7 +231,9 @@
     "untranslated": " (en anglais)",
     "portugueseFallback": " (en portugais du Brésil)",
     "coverageNote": "Le total en équivalents temps plein n’indique pas si deux sites peuvent être couverts simultanément. Vérifiez les qualifications, l’accès au site et les disponibilités pour chaque créneau d’intervention.",
-    "coverageCase": "Ouvrir le cas fictif de couverture sur deux sites"
+    "coverageCase": "Ouvrir le cas fictif de couverture sur deux sites",
+    "interactiveRoi": "Ouvrir le scénario interactif de ROI de l’IA",
+    "interactiveRoiNote": "Saisissez vos propres hypothèses manuellement. Aucune valeur de cet exemple fixe d’effectif n’est transférée. Le résultat illustre un scénario, pas des économies mesurées ou garanties. Saisissez les montants en dollars américains (USD) ; le simulateur ne convertit pas les devises."
   },
   "de": {
     "name": "Deutsch",
@@ -282,6 +290,8 @@
     "untranslated": " (auf Englisch)",
     "portugueseFallback": " (auf brasilianischem Portugiesisch)",
     "coverageNote": "Die Summe der Vollzeitäquivalente zeigt nicht, ob zwei Standorte gleichzeitig betreut werden können. Prüfen Sie je Einsatzfenster, wer qualifiziert und verfügbar ist und Zugang zum Standort hat.",
-    "coverageCase": "Fiktives Beispiel zur Abdeckung von zwei Standorten öffnen"
+    "coverageCase": "Fiktives Beispiel zur Abdeckung von zwei Standorten öffnen",
+    "interactiveRoi": "Interaktives KI-ROI-Szenario öffnen",
+    "interactiveRoiNote": "Geben Sie Ihre eigenen Annahmen manuell ein. Aus diesem festen Personalbeispiel werden keine Werte übertragen. Das Ergebnis veranschaulicht ein Szenario, keine gemessenen oder garantierten Einsparungen. Geben Sie Geldbeträge in US-Dollar (USD) ein; der Simulator rechnet keine Währungen um."
   }
 }
