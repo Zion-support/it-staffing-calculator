@@ -21,6 +21,7 @@ for(const [lang,l] of Object.entries(locales)){
  const seo=Object.entries(locales).map(([code,x])=>'<link rel="alternate" hreflang="'+code+'" href="'+root+x.file+'">');
  const health=site+'/managed-it-health-check/'+(l.catalog==='pt'?'':l.catalog+'/');
  const asset=site+'/it-asset-lifecycle-tracker/'+(l.catalog==='en'?'':l.catalog+'/');
+ const interactiveRoi=site+'/roi-calculator/'+(l.catalog==='en'?'':l.catalog+'/');
  const table='<table><caption>'+e(l.caption)+'</caption><thead><tr>'+l.heads.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+
    '</tr></thead><tbody>'+l.rows.map(([role,note],i)=>'<tr><th scope="row">'+e(role)+'</th><td data-fte="'+counts[i]+'">'+counts[i].replace('.',l.decimal)+'</td><td>'+e(note)+'</td></tr>').join('')+'</tbody></table>';
  const safe=x=>JSON.stringify(x).replace(/</g,'\\u003c');
@@ -41,7 +42,7 @@ for(const [lang,l] of Object.entries(locales)){
    '<main><section class="card" aria-labelledby="staffing-example"><h2 id="staffing-example" tabindex="-1">'+e(l.heading)+'</h2><p>'+e(l.sample)+'</p><p>'+e(l.limits)+'</p>',
    '<button type="button" id="refresh-example" onclick="run()">'+e(l.action)+'</button><div id="out"></div><p id="sample-status" role="status" aria-live="polite"></p>',
    '<p id="coverage-note">'+e(l.coverageNote)+' '+href(coverage,l.coverageCase,' id="coverage-case" hreflang="'+lang+'"')+'</p></section>',
-   '<section class="card" aria-labelledby="related"><h2 id="related">'+e(l.related)+'</h2><ul><li>'+href(health,l.health,' hreflang="'+lang+'"')+'</li><li>'+href(asset,l.asset,' hreflang="'+lang+'"')+'</li><li>'+href(roiTool,l.roi+l.portugueseFallback,' id="roi-review" hreflang="pt-BR"')+'</li><li>'+href(showcase,l.showcase+englishSuffix,legacyAttrs)+'</li></ul></section>',
+   '<section class="card" aria-labelledby="related"><h2 id="related">'+e(l.related)+'</h2><ul><li>'+href(health,l.health,' hreflang="'+lang+'"')+'</li><li>'+href(asset,l.asset,' hreflang="'+lang+'"')+'</li><li>'+href(roiTool,l.roi+l.portugueseFallback,' id="roi-review" hreflang="pt-BR"')+'</li><li>'+href(interactiveRoi,l.interactiveRoi,' id="interactive-roi" aria-describedby="interactive-roi-note" lang="'+lang+'" hreflang="'+lang+'"')+'<p id="interactive-roi-note">'+e(l.interactiveRoiNote)+'</p></li><li>'+href(showcase,l.showcase+englishSuffix,legacyAttrs)+'</li></ul></section>',
    '</main><footer><p>'+e(l.footer)+' · '+href(showcase,l.showcase+englishSuffix,legacyAttrs)+' · '+href(home,l.site)+' · '+href(network,l.hub)+'</p><p>'+href(site+'/discovery/',l.discovery+l.portugueseFallback,' id="discovery-link" hreflang="pt-BR"')+'</p></footer>',
    '<script>'+runtime+'</script>','</body>','</html>',''
  ].join('\n');
