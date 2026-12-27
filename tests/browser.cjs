@@ -4,6 +4,13 @@ const fs=require('node:fs'),path=require('node:path');
 const locales=require('../scripts/locales.json');
 const origin='https://ziontechgroup.com';
 const root=origin+'/it-staffing-calculator/';
+const currencyNote={
+  "en": "Enter monetary amounts in U.S. dollars (USD); the simulator does not convert currencies.",
+  "pt-BR": "Informe valores monetários em dólares dos EUA (USD), não em reais (BRL); o simulador não converte moedas.",
+  "es": "Introduce los importes monetarios en dólares estadounidenses (USD); el simulador no convierte divisas.",
+  "fr": "Saisissez les montants en dollars américains (USD) ; le simulateur ne convertit pas les devises.",
+  "de": "Geben Sie Geldbeträge in US-Dollar (USD) ein; der Simulator rechnet keine Währungen um."
+};
 const files=Object.fromEntries(Object.values(locales).map(x=>[root+x.file,fs.readFileSync(path.join(__dirname,'..',x.file||'index.html'),'utf8')]));
 async function main(){
  const browser=await chromium.launch();
@@ -58,6 +65,7 @@ async function main(){
    assert.equal(await interactive.getAttribute('hreflang'),lang);
    assert.equal(await interactive.innerText(),l.interactiveRoi);
    assert.equal(await page.locator('#interactive-roi-note').innerText(),l.interactiveRoiNote);
+   assert.ok((await page.locator('#interactive-roi-note').innerText()).endsWith(' '+currencyNote[lang]));
    assert.equal(await page.locator('#interactive-roi').evaluate(a=>new URL(a.href).search+new URL(a.href).hash),'');
    assert.equal(await page.locator('section[aria-labelledby="related"] a[href="'+origin+'/apps/"]').innerText(),l.showcase+l.untranslated);
    const coverageLink=page.locator('#coverage-case');
