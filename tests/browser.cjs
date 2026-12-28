@@ -18,6 +18,7 @@ async function main(){
   for(const width of [390,1366])for(const [lang,l] of Object.entries(locales)){
    const page=await browser.newPage({viewport:{width,height:768}});
    const directory=origin+'/zion-app-network/directory-'+l.catalog+'.html';
+   const windowEstimator=origin+'/dispatch-window-optimizer/'+l.file;
    const coverage=origin+'/zion-app-network/cases-'+l.catalog+'.html';
    const interactiveRoi=origin+'/roi-calculator/'+(l.catalog==='en'?'':l.catalog+'/');
    const discovery=origin+'/'+l.catalog+'/discovery/';
@@ -27,6 +28,7 @@ async function main(){
     const r=route.request(),u=r.url();seen.push([r.method(),u]);
     if(r.method()!=='GET')return route.abort();
     if(files[u])return route.fulfill({contentType:'text/html; charset=utf-8',body:files[u]});
+    if(u===windowEstimator)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+windowEstimator+'"></head><main><h2 id="window-estimate" tabindex="-1">Theoretical service capacity fixture</h2><input id="j" value="60"><input id="t" value="8"><input id="w" value="4"><div id="out" role="status"></div></main></html>'});
     if(u===interactiveRoi)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+interactiveRoi+'"></head><body><h1>ROI scenario fixture</h1></body></html>'});
     if(u===discovery)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="dq" tabindex="-1"><h1>Discovery fixture</h1></section></main></html>'});
     if(u===directory)return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><h1>Directory fixture</h1></html>'});
@@ -87,6 +89,31 @@ async function main(){
    await page.waitForFunction(()=>document.activeElement?.id==='crew');
    await page.goBack();await page.waitForURL(url+'#staffing-example');
    assert.deepEqual(await numbers(),['3.0','2.0','1.0','0.5','6.5']);
+   const windowLink=page.locator('#window-estimator-link');
+   assert.equal(await page.locator('#shift-coverage-note').innerText(),l.shiftCoverageNote);
+   assert.equal(3*40,24*5);
+   assert.ok(l.shiftCoverageNote.includes('3 × 40 = 120')&&l.shiftCoverageNote.includes('24 × 5 = 120'));
+   assert.equal(await page.locator('#window-estimator-note').innerText(),l.windowNote);
+   assert.equal(await windowLink.getAttribute('href'),windowEstimator+'#window-estimate');
+   assert.equal(await windowLink.getAttribute('lang'),lang);
+   assert.equal(await windowLink.getAttribute('hreflang'),lang);
+   assert.equal(await windowLink.getAttribute('aria-describedby'),'window-estimator-note');
+   assert.equal(await windowLink.innerText(),l.windowLink);
+   assert.equal(await page.locator('a').count(),20);
+   await coverageLink.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('id'),'window-estimator-link');
+   assert.equal(await windowLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+   await Promise.all([page.waitForURL(windowEstimator+'#window-estimate'),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='window-estimate');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),windowEstimator);
+   assert.deepEqual(await page.locator('input').evaluateAll(els=>els.map(e=>e.value)),['60','8','4']);
+   assert.equal(await page.locator('#out').innerText(),'');
+   assert.equal(await page.locator('form').count(),0);
+   await page.goBack();await page.waitForURL(url+'#staffing-example');
+   assert.deepEqual(await numbers(),['3.0','2.0','1.0','0.5','6.5']);
+   assert.equal(await page.locator('#out').innerHTML(),before);
+   console.log(lang+' '+width+'px: nominal staffing math and native window estimator return');
    await page.locator('#roi-review').press('Tab');
    assert.equal(await page.locator(':focus').getAttribute('id'),'interactive-roi');
    await page.waitForFunction(()=>{
@@ -119,7 +146,7 @@ async function main(){
    const [next,n]=Object.entries(locales).find(([k])=>k!==lang);
    await Promise.all([page.waitForURL(root+n.file),page.locator('nav a[hreflang="'+next+'"]').press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),next);
-   assert(seen.every(([m,u])=>m==='GET'&&(files[u]||u===directory||u===coverage||u===interactiveRoi||u===discovery)));
+   assert(seen.every(([m,u])=>m==='GET'&&(files[u]||u===directory||u===coverage||u===interactiveRoi||u===discovery||u===windowEstimator)));
    await page.close();
    console.log(lang+' '+width+'px: same 5 rows, keyboard refresh/coverage, native locale/directory/ROI scenario/Discovery, no outside requests');
   }
