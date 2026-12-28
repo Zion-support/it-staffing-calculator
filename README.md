@@ -22,3 +22,6 @@ Team sizing calculator based on infrastructure size, SLAs and automation level.
 
 ---
 © 2026 Zion Tech Group · [Book a Discovery Call](https://ziontechgroup.com/discovery/)
+
+### Coverage assumptions
+For a hypothetical 40-hour FTE, three help desk FTEs give 120 nominal hours, exactly the 24 × 5 = 120 hours needed for one continuous seat, before breaks, leave, training or handovers. This does not prove a roster. Separate illustrative field-service window estimates: [en](https://ziontechgroup.com/dispatch-window-optimizer/#window-estimate) · [pt-BR](https://ziontechgroup.com/dispatch-window-optimizer/index-pt-br.html#window-estimate) · [es](https://ziontechgroup.com/dispatch-window-optimizer/index-es.html#window-estimate) · [fr](https://ziontechgroup.com/dispatch-window-optimizer/index-fr.html#window-estimate) · [de](https://ziontechgroup.com/dispatch-window-optimizer/index-de.html#window-estimate). No data transferred, SLA or booking implied.
